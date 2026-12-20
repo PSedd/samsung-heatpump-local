@@ -19,9 +19,9 @@ Tested on three indoor units with the ARTIK051_PRAC_20K Wi-Fi module: one on fir
 | Power on and off | Works on one unit, sent from Home Assistant and confirmed by reading it back |
 | Fan speed | Works on one unit while it is on. A fan command sent while the unit is off is accepted and has no effect |
 | Mode and swing commands | Untested; the formats are the ones LocalThings uses |
-| Home Assistant integration | Set up and controlled one unit on a test instance of Home Assistant 2026.12.2 |
+| Home Assistant integration | Installed through the Marketplace on Home Assistant 2026.12.3 and running three units. One unit's first setup attempt failed to connect and a retry a minute later worked |
 | MQTT bridge against a real broker | Untested; the bridge has only run in `--dry-run` |
-| Running for hours | In a 4.5 hour run on one unit, 864 reads succeeded and the session dropped 5 times, each leaving the unit unavailable for about 4 minutes or more. The integration's session handling has been reworked since and is being retested |
+| Running for hours | After the session handling was reworked, one unit was polled for 2 hours: 225 of 225 reads succeeded and the session never dropped. Before the rework, a 4.5 hour run dropped 5 times. Longer runs are untested |
 | Units with internet access blocked | Untested |
 
 Other Samsung models may behave differently. Newer Wi-Fi modules use a different certificate scheme that this approach does not cover.
