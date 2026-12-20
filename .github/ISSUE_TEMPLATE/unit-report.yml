@@ -1,0 +1,73 @@
+name: My unit doesn't work, or works differently
+description: Report a Samsung unit that fails to set up, drops out, or reports something this project gets wrong.
+labels: ["unit-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports from models we haven't seen are how this project learns about them. Working units are worth reporting too.
+        Please don't paste serial numbers, device IDs or IP addresses. The diagnostics download and `dump_state.py` remove serials for you.
+  - type: input
+    id: model
+    attributes:
+      label: Indoor unit model
+      description: From the label on the unit, or the SmartThings app.
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Wi-Fi module and firmware
+      description: Printed by `tools/find_units.py`, or shown on the device page in Home Assistant.
+      placeholder: ARTIK051_PRAC_20K_11230313
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you running it?
+      options:
+        - Home Assistant integration
+        - MQTT bridge
+        - Tools only (probe.py, dump_state.py)
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.2"
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it go wrong?
+      options:
+        - find_units.py doesn't see the unit
+        - Setup fails
+        - It sets up, then becomes unavailable
+        - A command is ignored or does the wrong thing
+        - A value is wrong or missing
+        - Nothing is wrong, this is a report of a working model
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. If the unit dropped off Wi-Fi, say for how long.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        In Home Assistant: Settings > Devices & services > Samsung Heat Pump Local > the unit > Download diagnostics. Attach the file here.
+        Without Home Assistant, or if setup never finished: paste the output of `tools/dump_state.py <ip>` or `tools/find_units.py <network>`.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Lines from the Home Assistant log that mention `samsung_heatpump_local`, if any.
+      render: text

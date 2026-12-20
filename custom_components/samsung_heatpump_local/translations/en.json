@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Samsung indoor unit",
+        "description": "Enter the unit's address on your network. Setup creates a client certificate and reads the unit once.",
+        "data": { "host": "IP address", "name": "Name" }
+      }
+    },
+    "error": { "cannot_connect": "The unit did not answer. If you retry, wait a minute first: a failed attempt can take the unit off Wi-Fi briefly." },
+    "abort": { "already_configured": "This unit is already set up." }
+  },
+  "entity": {
+    "sensor": { "filter_usage": { "name": "Filter usage" } }
+  }
+}

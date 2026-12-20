@@ -1,0 +1,6 @@
+certs/
+mqtt.env
+units.json
+venv/
+.venv/
+__pycache__/

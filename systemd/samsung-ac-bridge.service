@@ -1,0 +1,14 @@
+# User service. Copy to ~/.config/systemd/user/, adjust the two paths, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now samsung-ac-bridge
+[Unit]
+Description=Samsung A/C local bridge (CoAP-DTLS to MQTT for Home Assistant)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/samsung-heatpump-local
+ExecStart=%h/samsung-heatpump-local/venv/bin/python %h/samsung-heatpump-local/bridge.py
+Restart=on-failure
+RestartSec=120
+
+[Install]
+WantedBy=default.target
