@@ -6,7 +6,7 @@ from homeassistant.core import Event, HomeAssistant
 
 from .coordinator import HeatPumpConfigEntry, HeatPumpCoordinator
 
-PLATFORMS = [Platform.CLIMATE, Platform.SENSOR]
+PLATFORMS = [Platform.CLIMATE, Platform.SENSOR, Platform.SWITCH]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HeatPumpConfigEntry) -> bool:

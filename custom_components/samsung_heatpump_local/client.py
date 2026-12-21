@@ -114,6 +114,8 @@ def parse(tree) -> dict:
     desired = r.get("/temperature/desired/0", {})
     info = r.get("/information/vs/0", {})
     filt = r.get("/filter/airdustfilter/vs/0", {})
+    # The panel light is a token in the mode options, and it is inverted: "Light_Off" means lit.
+    light = next((o for o in mode.get(V + "options", []) if isinstance(o, str) and o.startswith("Light_")), None)
     software = next(
         (i.get(V + "number") for i in info.get(V + "items", []) if i.get(V + "type") == "Software"), None
     )
@@ -127,6 +129,7 @@ def parse(tree) -> dict:
         "range": list(desired.get("range", [47, 86])),
         "fan": r.get("/wind/strength/vs/0", {}).get(V + "modes"),
         "swing": r.get("/wind/direction/vs/0", {}).get(V + "modes"),
+        "display_light": None if light is None else light == "Light_Off",
         "humidity": _int(r.get("/humidity/vs/0", {}).get(V + "fivepercentHumidity")),
         "filter_usage": _int(filt.get(V + "filterUsage")),
         "filter_status": filt.get(V + "filterStatus"),
@@ -291,6 +294,11 @@ class Unit:
     def set_fan(self, code: str) -> bool:
         with self._lock:
             return self._post(["wind", "strength", "vs", "0"], {V + "modes": code})
+
+    def set_display_light(self, on: bool) -> bool:
+        with self._lock:
+            # Send the one token only. Rewriting the whole options list is reverted by this firmware.
+            return self._post(["mode", "vs", "0"], {V + "options": ["Light_Off" if on else "Light_On"]})
 
     def set_swing(self, code: str) -> bool:
         with self._lock:

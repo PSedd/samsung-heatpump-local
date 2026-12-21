@@ -108,10 +108,13 @@ Payloads are CBOR, sent with POST. A successful write returns 2.04.
 | Mode | `/mode/vs/0` | `{"x.com.samsung.da.modes": ["Heat"]}` | No |
 | Fan | `/wind/strength/vs/0` | `{"x.com.samsung.da.modes": "1"}` | Yes, on one unit while powered on. While powered off the write was accepted and the value did not change |
 | Swing | `/wind/direction/vs/0` | `{"x.com.samsung.da.modes": "All"}` | No |
+| Display light off | `/mode/vs/0` | `{"x.com.samsung.da.options": ["Light_On"]}` | Yes, on one unit. The display went dark and the token read back as `Light_On` |
 
 The untested formats are the ones LocalThings sends for this device type. A LocalThings issue reports that this firmware answers 4.00 when asked to set the mode it is already in, so the bridge skips that write.
 
 The setpoint test was done with the unit powered off.
+
+The display light token is inverted: `Light_Off` is reported while the display is lit and `Light_On` while it is dark. The write sends that one token and the unit keeps its other options. LocalThings notes that this firmware reverts a write of the whole options list.
 
 ## Resources to leave alone
 
