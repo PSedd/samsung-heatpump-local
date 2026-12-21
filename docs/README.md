@@ -18,6 +18,7 @@ Tested on three indoor units with the ARTIK051_PRAC_20K Wi-Fi module: one on fir
 | Change the setpoint | Works on one unit (firmware 11230524): 70 to 71 and back, confirmed by reading it back |
 | Power on and off | Works on one unit, sent from Home Assistant and confirmed by reading it back |
 | Fan speed | Works on one unit while it is on. A fan command sent while the unit is off is accepted and has no effect |
+| Display light | Works on one unit, on and off. Turning it off was confirmed by looking at the unit |
 | Mode and swing commands | Untested; the formats are the ones LocalThings uses |
 | Home Assistant integration | Installed through the Marketplace on Home Assistant 2026.12.3 and running three units. One unit's first setup attempt failed to connect and a retry a minute later worked |
 | MQTT bridge against a real broker | Untested; the bridge has only run in `--dry-run` |
@@ -63,7 +64,7 @@ The integration is in `custom_components/samsung_heatpump_local`. It needs Home 
 
 Setup creates its own client certificate and reads the unit once. If it fails, wait a minute before trying again.
 
-Each unit becomes a device with a climate entity, a humidity sensor and a filter usage sensor. Home Assistant must be able to send UDP to the units.
+Each unit becomes a device with a climate entity, a humidity sensor, a filter usage sensor and a switch for the display light. Home Assistant must be able to send UDP to the units.
 
 The rest of this page covers the standalone bridge and tools, for setups without Home Assistant or for looking at a unit by hand.
 
@@ -104,6 +105,8 @@ venv/bin/python bridge.py
 One device per unit with one climate entity. It has the modes the unit reports plus off, target and current temperature, fan speed and swing. Home Assistant needs only its MQTT integration.
 
 ## Quirks
+
+The display comes back on by itself when a unit is switched off and on, or when its mode changes. Turn it off again afterwards, or automate that in Home Assistant.
 
 A failed or interrupted handshake can make a unit drop off Wi-Fi. During testing two of the three units did this, for between ten and forty seconds each time. The bridge waits at least a minute before reconnecting for that reason.
 
