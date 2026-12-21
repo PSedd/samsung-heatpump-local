@@ -4,7 +4,6 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
-from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -24,7 +23,6 @@ class DisplayLightSwitch(HeatPumpEntity, SwitchEntity):
     """The light and temperature display on the front of the indoor unit."""
 
     _attr_translation_key = "display_light"
-    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: HeatPumpCoordinator) -> None:
         super().__init__(coordinator, "display_light")
